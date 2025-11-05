@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TSE | The Skill of Education</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Poppins:wght@300;500;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-blue: #0077b6;
+      --secondary-blue: #023e8a;
+      --light-blue: #e0f7ff;
+      --white: #fff;
+    }
+    * {margin:0; padding:0; box-sizing:border-box;}
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--white);
+      color: var(--primary-blue);
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--white); border-bottom: 2px solid var(--primary-blue);
+      padding: 18px 40px; box-shadow: 0 2px 15px rgba(0,119,182,0.09);
+      position: sticky; top: 0; z-index: 1000;
+    }
+    header img { width: 90px; height: 50px; object-fit: contain; }
+    nav {
+      display: flex; align-items: center;
+      font-family: 'Montserrat', sans-serif;
+    }
+    nav a {
+      color: var(--primary-blue); text-decoration: none;
+      margin: 0 15px; font-weight: 600; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--secondary-blue); }
+    .login-btn {
+      background: var(--primary-blue); color: var(--white);
+      border: none; border-radius: 20px;
+      font-family: 'Montserrat', sans-serif; font-weight: 700;
+      padding: 11px 32px; margin-left: 25px; font-size: 1rem;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .login-btn:hover { background: var(--secondary-blue);}
+    main {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      height: 85vh;
+      margin-top: 10px;
+    }
+    section {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-width: 100vw;
+      min-height: 60vh;
+      padding: 40px 6%;
+      background: var(--white);
+      border-radius: 22px;
+      box-shadow: 0 4px 28px rgba(0,119,182,0.10);
+      text-align: center;
+      animation: fadeInSec 0.5s;
+    }
+    section.active { display: flex; }
+    @keyframes fadeInSec {
+      0% { opacity:0; transform: translateY(30px);}
+      100% { opacity:1; transform: translateY(0);}
+    }
+    .paging {
+      display: flex;
+      gap: 6px;
+      margin: 18px 0;
+      justify-content: center;
+      align-items: center;
+    }
+    .page-btn {
+      background: var(--light-blue); color: var(--primary-blue);
+      border: 2px solid var(--primary-blue);
+      border-radius: 6px; font-weight: 600;
+      font-family: 'Montserrat', sans-serif; font-size: 1rem;
+      padding: 6px 16px; cursor: pointer; transition: background 0.2s;
+    }
+    .page-btn.active, .page-btn:hover {
+      background: var(--primary-blue); color: var(--white);
+    }
+    h1 { font-family: 'Playfair Display', serif; font-size: 2.8rem; color: var(--primary-blue); margin-bottom: 14px; }
+    h2 { color: var(--primary-blue); font-size: 2rem; margin-bottom: 11px; text-transform: uppercase;}
+    h3 { color: var(--secondary-blue); font-weight: 500; margin-bottom: 18px;}
+    p { color: #244; max-width:770px; line-height: 1.6; margin:14px auto; font-size: 1.07rem;}
+    .btn {
+      background: var(--primary-blue); color: var(--white);
+      border: none; border-radius: 19px; padding: 10px 30px;
+      font-weight: 600; cursor: pointer; font-family: 'Montserrat', sans-serif;
+      margin-top: 11px; margin-bottom: 6px; transition: background 0.2s;
+      text-transform: uppercase;
+      box-shadow: 0 2px 10px rgba(0,119,182,0.08);
+    }
+    .btn:hover { background: var(--secondary-blue);}
+    .grid {
+      display: flex; flex-wrap: wrap; gap: 24px; justify-content: center;
+      margin-top: 18px;
+    }
+    .card {
+      background: var(--white); border: 2px solid var(--primary-blue);
+      border-radius: 18px; padding: 24px; width: 230px; text-align: center;
+      color: var(--primary-blue); box-shadow: 0 6px 20px rgba(0,119,182,0.07);
+      transition: box-shadow 0.2s;
+    }
+    .card:hover {
+      box-shadow: 0 0 20px rgba(0,119,182,0.18);
+    }
+    footer {
+      background: var(--primary-blue); color: var(--white);
+      text-align: center; font-family: 'Montserrat', sans-serif;
+      padding: 19px; font-size: 1.02rem; margin-top: 0;
+    }
+    input, textarea {
+      width: 280px; padding: 11px; margin: 7px;
+      border: 2px solid var(--primary-blue); border-radius: 7px;
+      background: var(--light-blue); color: var(--primary-blue);
+      font-size: 1rem; font-family: 'Poppins', sans-serif; transition: border 0.2s;
+    }
+    input:focus, textarea:focus {
+      outline: none; border-color: var(--secondary-blue);
+      background: var(--white);
+    }
+    input::placeholder, textarea::placeholder { color: #577;}
+    @media (max-width: 800px) {
+      header {
+        flex-direction: column; padding: 12px 16px;
+      }
+      main { margin-top: 0;}
+      section {
+        min-width: 96vw; padding: 18px 4vw;
+      }
+      nav a, .login-btn {
+        margin-left: 0; margin-right: 8px; font-size: 0.95rem;
+      }
+      .grid { flex-direction: column; gap:13px;}
+      .card { width: 92vw; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="tse.jpg" alt="TSE Logo">
+    <nav>
+      <a href="#home" onclick="showPage(0)">Home</a>
+      <a href="#about" onclick="showPage(1)">About</a>
+      <a href="#programs" onclick="showPage(2)">Programs</a>
+      <a href="#interns" onclick="showPage(3)">Interns</a>
+      <a href="#success" onclick="showPage(4)">Success</a>
+      <a href="#apply" onclick="showPage(5)">Apply</a>
+      <a href="#recognition" onclick="showPage(6)">Recognition</a>
+      <a href="#blogs" onclick="showPage(7)">Blogs</a>
+      <a href="#contact" onclick="showPage(8)">Contact</a>
+      <button class="login-btn" onclick="location.href='#login'">Login / Sign In</button>
+    </nav>
+  </header>
+  <main>
+    <div class="paging" id="paging-btns"></div>
+    <section id="home" class="active">
+      <h1>The Skill Of Education</h1>
+      <h3>(Learn • Grow • Succeed)</h3>
+      <div>
+        <button class="btn">Indian Internships</button>
+        <button class="btn">International Internships</button>
+        <button class="btn">Business Partnership</button>
+        <button class="btn">TPO Collaboration</button>
+        <button class="btn">ODOM Projects</button>
+        <button class="btn">Recruitment Agency</button>
+      </div>
+      <button class="login-btn" style="margin-top:20px;" onclick="location.href='#login'">Login / Sign In</button>
+    </section>
+    <section id="about">
+      <h2>About Us</h2>
+      <p>We’re creating India’s largest internship-led education ecosystem — empowering students through real-world exposure, mentors, and hands-on learning experiences.</p>
+      <h3>Our Vision</h3>
+      <p>To redefine education by connecting students directly to industry and innovation — learning beyond textbooks.</p>
+    </section>
+    <section id="programs">
+      <h2>Our Programs</h2>
+      <div class="grid">
+        <div class="card"><h4>Human Resources</h4><button class="btn">Apply</button></div>
+        <div class="card"><h4>Graphic Designing</h4><button class="btn">Apply</button></div>
+        <div class="card"><h4>Content Creation</h4><button class="btn">Apply</button></div>
+        <div class="card"><h4>Marketing</h4><button class="btn">Apply</button></div>
+      </div>
+    </section>
+    <section id="interns">
+      <h2>Our Interns</h2>
+      <div class="grid">
+        <div class="card"><h4>Vansh</h4><p>HR | 2 months</p></div>
+        <div class="card"><h4>Priya</h4><p>Design | 3 months</p></div>
+        <div class="card"><h4>Ravi</h4><p>Marketing | 2 months</p></div>
+      </div>
+    </section>
+    <section id="success">
+      <h2>Success Stories</h2>
+      <div class="grid">
+        <div class="card"><h4>Vansh</h4><p>Completed HR internship • Star Performer</p></div>
+        <div class="card"><h4>Ananya</h4><p>AI project • Joined startup</p></div>
+      </div>
+    </section>
+    <section id="apply">
+      <h2>Apply Now</h2>
+      <form id="signupForm">
+        <input type="text" placeholder="Name" required><br>
+        <input type="email" placeholder="Email" required><br>
+        <input type="password" placeholder="Password" required><br>
+        <button type="submit" class="btn">Submit</button>
+      </form>
+    </section>
+    <section id="recognition">
+      <h2>Recognition & Badges</h2>
+      <div class="grid">
+        <div class="card"><h4>Top Interns</h4></div>
+        <div class="card"><h4>ODOM Ambassador</h4></div>
+        <div class="card"><h4>Certificates</h4></div>
+      </div>
+    </section>
+    <section id="blogs">
+      <h2>Blogs & Events</h2>
+      <p>Explore AI insights, project stories, and student experiences shared by TSE interns.</p>
+    </section>
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <form>
+        <input type="text" placeholder="Your Name"><br>
+        <input type="email" placeholder="Your Email"><br>
+        <textarea placeholder="Your Message"></textarea><br>
+        <button class="btn">Send Message</button>
+      </form>
+    </section>
+    <section id="login">
+      <h2>Login / Sign In</h2>
+      <form id="loginForm">
+        <input type="email" placeholder="Email" required><br>
+        <input type="password" placeholder="Password" required><br>
+        <button type="submit" class="btn">Sign In</button>
+      </form>
+      <p>New user? <a href="#apply" onclick="showPage(5)" style="color:var(--primary-blue);text-decoration:underline;">Apply Now</a></p>
+    </section>
+  </main>
+  <footer>
+    <p>© 2025 The Skill Of Education | <a href="mailto:info@tse.org" style="color:white;">info@tse.org</a> | LinkedIn | Instagram | WhatsApp</p>
+  </footer>
+<script>
+  // Paging Navigation
+  const sections = document.querySelectorAll('main section');
+  const pagingBtns = document.getElementById('paging-btns');
+  let currPage = 0;
+
+  function showPage(index) {
+    sections.forEach((sec, i) => {
+      sec.classList.toggle('active', i === index);
+    });
+    currPage = index;
+    updatePagingBtns();
+  }
+
+  function updatePagingBtns() {
+    pagingBtns.innerHTML = '';
+    sections.forEach((_, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'page-btn' + (currPage === i ? ' active' : '');
+      btn.textContent = i + 1;
+      btn.onclick = () => showPage(i);
+      pagingBtns.appendChild(btn);
+    });
+  }
+
+  // Initial page setup
+  updatePagingBtns();
+  window.addEventListener('hashchange', () => {
+    const hash = location.hash.replace('#', '');
+    const ids = Array.from(sections).map(s => s.id);
+    const idx = ids.indexOf(hash);
+    if (idx >= 0) showPage(idx);
+  });
+  showPage(0);
+
+  // User profile display in header
+  const header = document.querySelector('header');
+  const loginBtn = document.querySelector('.login-btn');
+  let userProfile = null;
+
+  function showUserProfile(name) {
+    // Hide login button
+    loginBtn.style.display = 'none';
+
+    if (!userProfile) {
+      userProfile = document.createElement('div');
+      userProfile.style.display = 'flex';
+      userProfile.style.alignItems = 'center';
+      userProfile.style.gap = '8px';
+      userProfile.style.marginLeft = '20px';
+
+      const img = document.createElement('img');
+      img.src = 'user.jpg'; // User image
+      img.style.width = '35px';
+      img.style.height = '35px';
+      img.style.borderRadius = '50%';
+      userProfile.appendChild(img);
+
+      const username = document.createElement('span');
+      username.style.fontWeight = '600';
+      username.style.color = '#0077b6';
+      username.textContent = name;
+      userProfile.appendChild(username);
+
+      // Add logout button
+      const logoutBtn = document.createElement('button');
+      logoutBtn.textContent = 'Logout';
+      logoutBtn.style.marginLeft = '10px';
+      logoutBtn.style.padding = '6px 12px';
+      logoutBtn.style.border = 'none';
+      logoutBtn.style.borderRadius = '6px';
+      logoutBtn.style.background = '#0077b6';
+      logoutBtn.style.color = '#fff';
+      logoutBtn.style.cursor = 'pointer';
+      logoutBtn.onclick = logoutUser;
+      userProfile.appendChild(logoutBtn);
+
+      header.appendChild(userProfile);
+    } else {
+      userProfile.querySelector('span').textContent = name;
+      userProfile.style.display = 'flex';
+    }
+  }
+
+  function logoutUser() {
+    localStorage.removeItem('user');
+    userProfile.style.display = 'none';
+    loginBtn.style.display = 'inline-block';
+    showPage(0);
+    window.location.hash = '#home';
+  }
+
+  // Check if user is already logged in
+  const savedUser = localStorage.getItem('user');
+  if (savedUser) {
+    showUserProfile(savedUser);
+    showPage(0);
+    window.location.hash = '#home';
+  }
+
+  // Signup form submission
+  document.getElementById('signupForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const name = form[0].value;
+    const email = form[1].value;
+    const password = form[2].value;
+
+    try {
+      const res = await fetch('http://localhost:5000/api/signup', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({email, password})
+      });
+      const data = await res.json();
+      if (data.msg) {
+        alert(data.msg);
+        localStorage.setItem('user', name); // Save user in localStorage
+        showUserProfile(name);
+        showPage(0);
+        window.location.hash = '#home';
+      } else {
+        alert(data.error);
+      }
+    } catch (err) {
+      alert('Error connecting to backend');
+    }
+  });
+
+  // Login form submission
+  document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const email = form[0].value;
+    const password = form[1].value;
+
+    try {
+      const res = await fetch('http://localhost:5000/api/login', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({email, password})
+      });
+      const data = await res.json();
+      if (data.msg) {
+        alert(data.msg);
+        const username = email.split('@')[0];
+        localStorage.setItem('user', username); // Save user in localStorage
+        showUserProfile(username);
+        showPage(0);
+        window.location.hash = '#home';
+      } else {
+        alert(data.error);
+      }
+    } catch (err) {
+      alert('Error connecting to backend');
+    }
+  });
+</script>
+
+</body>
+</html>
